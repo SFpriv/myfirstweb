@@ -1,0 +1,10 @@
+# Search engines are asked to stay away by default, so the page is only seen
+# by people you send the link to.
+#
+# Want it to show up in Google instead? Replace the two lines below with:
+#   User-agent: *
+#   Disallow:
+# ...then re-upload.
+
+User-agent: *
+Disallow: /
