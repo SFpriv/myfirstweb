@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play — Hobbies</title>
+<meta name="description" content="Half the fun is the game. The other half is wondering how it works, opening an editor, and finding out the hard way.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play — Hobbies">
+<meta property="og:description" content="Half the fun is the game. The other half is wondering how it works, opening an editor, and finding out the hard way.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/play-controller.jpg"
+      imagesrcset="img/play-controller-800.jpg 800w, img/play-controller.jpg 1400w"
+      imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* Applied before first paint so the chosen theme never flashes. */
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body class="has-dock">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<!-- Displacement map for true refraction. main.js only switches this on in
+     Chromium; everywhere else the plain blur is used and this sits unread.
+     R encodes horizontal displacement (0=left, 128=none, 255=right); G is
+     held flat at 128 so nothing shifts vertically. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage preserveAspectRatio="none" result="map"
+      href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='120' height='48'&gt;&lt;defs&gt;&lt;linearGradient id='l' x1='0' y1='0' x2='1' y2='0'&gt;&lt;stop offset='0' stop-color='rgb(0,128,128)'/&gt;&lt;stop offset='0.5' stop-color='rgb(128,128,128)'/&gt;&lt;stop offset='1' stop-color='rgb(255,128,128)'/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width='120' height='48' fill='url(%23l)'/&gt;&lt;/svg&gt;"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="18"
+                       xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__mark" href="index.html" aria-label="All hobbies">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+    </a>
+    <nav class="nav__links" aria-label="Hobbies">
+      <a href="piano.html"><span>01</span> Piano</a>
+      <a href="math.html"><span>02</span> Math</a>
+      <a href="science.html"><span>03</span> Science</a>
+      <a href="words.html"><span>04</span> Words</a>
+      <a href="frames.html"><span>05</span> Frames</a>
+      <a href="play.html" aria-current="page"><span>06</span> Play</a>
+      <a href="outside.html"><span>07</span> Outside</a>
+      <a href="cars.html"><span>08</span> Cars</a>
+    </nav>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <svg class="toggle__sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.4" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>
+        </g>
+      </svg>
+      <svg class="toggle__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path fill="currentColor" d="M20.7 14.6A8.8 8.8 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+  <section class="phero" data-tone="dark">
+    <figure class="shot shot--hero" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAA0AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAA0AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHjOk4uKt5o4r//2gAIAQEAAQUChjyJRaJjzhLSS6kdv//aAAgBAxEBPwHT/9oACAECEQE/AdP/2gAIAQEABj8CDyyKvl2o6dv/xAAzEAEAAwACAgICAgMBAQAAAgsBEQAhMUFRYXGBkaGxwfDREOHxIDBAUGBwgJCgsMDQ4P/aAAgBAQABPyFDME+bKzDwymyI+Wsd85d5cmzf/9oADAMBAAIRAxEAABAzT//EADMRAQEBAAMAAQIFBQEBAAEBCQEAESExEEFRYSBx8JGBobHRweHxMEBQYHCAkKCwwNDg/9oACAEDEQE/EPP/2gAIAQIRAT8Q8//aAAgBAQABPxBwOi+B3UomcAwTzZ8vfECWAEG0eGxlzo9ndUu3/9k=')">
+      <div class="shot__par" data-par="1">
+        <img src="img/play-controller.jpg"
+             srcset="img/play-controller-800.jpg 800w, img/play-controller.jpg 1400w"
+             sizes="100vw" width="1400" height="933"
+             alt="Macro photograph of a game controller thumbstick" fetchpriority="high" decoding="async">
+      </div>
+    </figure>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="phero__copy">
+      <p class="micro reveal">06 / 08 &mdash; Games & building</p>
+      <h1 class="reveal">Play it.<br>Then build it.</h1>
+    </div>
+  </section>
+
+  <section class="read">
+    <div class="read__inner">
+      <!-- EDIT: this is the Play page. Change the words freely. -->
+      <p class="lede reveal">Half the fun is the game. The other half is wondering how it works, opening an editor, and finding out the hard way.</p>
+      <ul class="meta reveal">
+          <li><span>Mode</span><span>co-op, mostly</span></li>
+          <li><span>Also</span><span>small side projects</span></li>
+          <li><span>Rule</span><span>ship something</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plates">
+    <div class="plates__grid">
+      <figure class="shot plate" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAAsAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAAsAFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHhlNiHNwMEA//aAAgBAQABBQIKL0qo6skll//aAAgBAxEBPwG/z0//2gAIAQIRAT8BrT//2gAIAQEABj8CY769v//EADMQAQADAAICAgICAwEBAAACCwERACExQVFhcYGRobHB8NEQ4fEgMEBQYHCAkKCwwNDg/9oACAEBAAE/IYEZcZp5vk0U4ompvK//2gAMAwEAAhEDEQAAEI2//8QAMxEBAQEAAwABAgUFAQEAAQEJAQARITEQQVFhIHHwkYGhsdHB4fEwQFBgcICQoLDA0OD/2gAIAQMRAT8QWsW//9oACAECEQE/EMZxBf/aAAgBAQABPxBcZ+G0mlk6cPxdgF+qoKhKEk123Di//9k=');--ar:1400/788">
+        <img src="img/g-pad.jpg" srcset="img/g-pad-800.jpg 800w, img/g-pad.jpg 1400w"
+             sizes="(max-width:700px) 92vw, 44vw" width="1400" height="788"
+             alt="A black game controller resting in dim light" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <nav class="guider" aria-label="Move between hobbies">
+    <a class="guider__step" href="frames.html" rel="prev" data-guide="prev"
+       aria-label="Previous: Frames">
+      <span class="guider__arrow" aria-hidden="true">&larr;</span>
+      <span class="guider__name">Frames</span>
+    </a>
+    <a class="guider__all" href="index.html">All 8</a>
+    <a class="guider__step guider__step--next" href="outside.html" rel="next" data-guide="next"
+       aria-label="Next: Outside">
+      <span class="guider__name">Outside</span>
+      <span class="guider__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </nav>
+
+</main>
+
+<footer class="foot">
+  <p>Made for fun. Hosted on the open web.</p>
+  <p><span id="year">2026</span> &middot; Photographs via Unsplash</p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

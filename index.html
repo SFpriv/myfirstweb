@@ -4,217 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hobbies</title>
-<meta name="description" content="A small corner of the web for the things worth making time for — music, play, the outdoors, and photographs.">
-<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Eight things worth making time for.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hobbies">
-<meta property="og:description" content="Four ways to spend the hours that aren't spoken for.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta property="og:description" content="Eight things worth making time for.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/g-peak.jpg"
+      imagesrcset="img/g-peak-800.jpg 800w, img/g-peak.jpg 1400w"
+      imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
+<script>
+  /* Applied before first paint so the chosen theme never flashes. */
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
+<!-- Displacement map for true refraction. main.js only switches this on in
+     Chromium; everywhere else the plain blur is used and this sits unread.
+     R encodes horizontal displacement (0=left, 128=none, 255=right); G is
+     held flat at 128 so nothing shifts vertically. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage preserveAspectRatio="none" result="map"
+      href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='120' height='48'&gt;&lt;defs&gt;&lt;linearGradient id='l' x1='0' y1='0' x2='1' y2='0'&gt;&lt;stop offset='0' stop-color='rgb(0,128,128)'/&gt;&lt;stop offset='0.5' stop-color='rgb(128,128,128)'/&gt;&lt;stop offset='1' stop-color='rgb(255,128,128)'/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width='120' height='48' fill='url(%23l)'/&gt;&lt;/svg&gt;"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="18"
+                       xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 <header class="nav">
-  <nav class="nav__inner" aria-label="Primary">
-    <a class="nav__mark" href="#top" aria-label="Back to top">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+  <div class="nav__inner">
+    <a class="nav__mark" href="index.html" aria-label="All hobbies">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
       </svg>
     </a>
-    <ul class="nav__links">
-      <li><a href="#sound">Sound</a></li>
-      <li><a href="#play">Play</a></li>
-      <li><a href="#outside">Outside</a></li>
-      <li><a href="#frames">Frames</a></li>
-    </ul>
-  </nav>
+    <nav class="nav__links" aria-label="Hobbies">
+      <a href="piano.html"><span>01</span> Piano</a>
+      <a href="math.html"><span>02</span> Math</a>
+      <a href="science.html"><span>03</span> Science</a>
+      <a href="words.html"><span>04</span> Words</a>
+      <a href="frames.html"><span>05</span> Frames</a>
+      <a href="play.html"><span>06</span> Play</a>
+      <a href="outside.html"><span>07</span> Outside</a>
+      <a href="cars.html"><span>08</span> Cars</a>
+    </nav>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <svg class="toggle__sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.4" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>
+        </g>
+      </svg>
+      <svg class="toggle__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path fill="currentColor" d="M20.7 14.6A8.8 8.8 0 0 1 9.4 3.3a8.8 8.8 0 1 0 11.3 11.3Z"/>
+      </svg>
+    </button>
+  </div>
 </header>
-
 <main id="main">
 
-  <!-- ─────────────────────────  HERO  ───────────────────────── -->
-  <section class="hero" id="top">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="hero__inner">
-      <p class="eyebrow reveal">Hobbies</p>
-      <h1 class="hero__title reveal">Things worth<br>the time.</h1>
-      <p class="hero__sub reveal">Four ways to spend the hours that aren't spoken for.</p>
-      <div class="hero__cta reveal">
-        <a class="btn" href="#sound">Take a look</a>
-        <a class="btn btn--ghost" href="#currently">What's happening now &rsaquo;</a>
+  <section class="hero" id="top" data-tone="bright">
+    <figure class="shot shot--hero" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAAsAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAAsAFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAErjzJTj0lHmsA//9oACAEBAAEFAkbkho3CNSTeQ1q69v/aAAgBAxEBPwH3ZPuyf//aAAgBAhEBPwH2Yvsxf//aAAgBAQAGPwLhR9ehfH7n/8QAMxABAAMAAgICAgIDAQEAAAILAREAITFBUWFxgZGhscHw0RDh8SAwQFBgcICQoLDA0OD/2gAIAQEAAT8heavCmv8Ag6KLKqzf/9oADAMBAAIRAxEAABDh3//EADMRAQEBAAMAAQIFBQEBAAEBCQEAESExEEFRYSBx8JGBobHRweHxMEBQYHCAkKCwwNDg/9oACAEDEQE/EAXu/Jv/2gAIAQIRAT8QVMzz/9oACAEBAAE/EEw3GkHaYbFGMJ+6FDSeTZcVveX/2Q==')">
+      <div class="shot__par" data-par="1">
+        <img src="img/g-peak.jpg"
+             srcset="img/g-peak-800.jpg 800w, img/g-peak.jpg 1400w"
+             sizes="100vw" width="1400" height="787"
+             alt="A mountain peak wrapped in cloud at dusk" fetchpriority="high" decoding="async">
       </div>
+    </figure>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__copy">
+      <p class="micro reveal">Hobbies &mdash; a running list</p>
+      <h1 class="reveal">Things worth<br>the time.</h1>
+      <p class="hero__sub reveal">Eight ways to spend the hours that aren't spoken for.</p>
     </div>
-    <div class="hero__hint" aria-hidden="true">
-      <span class="hero__mouse"><span class="hero__wheel"></span></span>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────  01 · MUSIC  ───────────────────────── -->
-  <section class="panel panel--dark" id="sound">
-    <div class="panel__inner">
-      <div class="panel__copy">
-        <p class="eyebrow reveal">01 &mdash; Music</p>
-        <!-- EDIT: swap this headline + paragraph for your own instruments and taste -->
-        <h2 class="reveal">Sound,<br>on repeat.</h2>
-        <p class="lede reveal">Some songs get learned by ear, one bar at a time, until the hands catch up with the head. Others just get played loud enough to fill a room.</p>
-        <ul class="chips reveal">
-          <li>Practice</li><li>Playing by ear</li><li>Playlists</li><li>Live sets</li>
-        </ul>
-      </div>
-
-      <div class="panel__art reveal">
-        <div class="eq" role="img" aria-label="Animated audio equalizer">
-          <span class="eq__bar" style="--i:0"></span><span class="eq__bar" style="--i:1"></span>
-          <span class="eq__bar" style="--i:2"></span><span class="eq__bar" style="--i:3"></span>
-          <span class="eq__bar" style="--i:4"></span><span class="eq__bar" style="--i:5"></span>
-          <span class="eq__bar" style="--i:6"></span><span class="eq__bar" style="--i:7"></span>
-          <span class="eq__bar" style="--i:8"></span><span class="eq__bar" style="--i:9"></span>
-          <span class="eq__bar" style="--i:10"></span><span class="eq__bar" style="--i:11"></span>
-          <span class="eq__bar" style="--i:12"></span><span class="eq__bar" style="--i:13"></span>
-          <span class="eq__bar" style="--i:14"></span><span class="eq__bar" style="--i:15"></span>
-          <span class="eq__bar" style="--i:16"></span><span class="eq__bar" style="--i:17"></span>
-          <span class="eq__bar" style="--i:18"></span><span class="eq__bar" style="--i:19"></span>
-          <span class="eq__bar" style="--i:20"></span><span class="eq__bar" style="--i:21"></span>
-          <span class="eq__bar" style="--i:22"></span><span class="eq__bar" style="--i:23"></span>
-        </div>
-      </div>
+    <div class="hero__foot">
+      <span class="micro">Scroll</span>
+      <span class="hero__rule" aria-hidden="true"></span>
     </div>
   </section>
 
-  <!-- ─────────────────────────  02 · GAMING / TECH  ───────────────────────── -->
-  <section class="panel panel--light panel--flip" id="play">
-    <div class="panel__inner">
-      <div class="panel__copy">
-        <p class="eyebrow reveal">02 &mdash; Play &amp; build</p>
-        <!-- EDIT: name the games you actually play, or the things you build -->
-        <h2 class="reveal">Play it.<br>Then build it.</h2>
-        <p class="lede reveal">Half the fun is the game. The other half is wondering how it works, opening an editor, and finding out the hard way.</p>
-        <ul class="chips chips--light reveal">
-          <li>Co-op nights</li><li>Side projects</li><li>Tinkering</li><li>Shipping small things</li>
-        </ul>
-      </div>
-
-      <div class="panel__art reveal">
-        <div class="window" role="img" aria-label="Illustration of a code editor window">
-          <div class="window__bar">
-            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-          </div>
-          <div class="window__body">
-            <p class="code"><span class="c-key">const</span> <span class="c-var">hobbies</span> = [</p>
-            <p class="code code--in">  <span class="c-str">'music'</span>,</p>
-            <p class="code code--in">  <span class="c-str">'games'</span>,</p>
-            <p class="code code--in">  <span class="c-str">'outside'</span>,</p>
-            <p class="code code--in">  <span class="c-str">'photos'</span>,</p>
-            <p class="code">];</p>
-            <p class="code"><span class="c-com">// ship something small</span> <span class="caret"></span></p>
-          </div>
-        </div>
-        <span class="badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22">
-            <path fill="currentColor" d="M17 6H7a5 5 0 0 0-5 5v3a3 3 0 0 0 5.2 2l.9-1h7.8l.9 1A3 3 0 0 0 22 14v-3a5 5 0 0 0-5-5ZM8.8 12H7.6v1.2a.9.9 0 0 1-1.8 0V12H4.6a.9.9 0 0 1 0-1.8h1.2V9a.9.9 0 0 1 1.8 0v1.2h1.2a.9.9 0 0 1 0 1.8Zm6.4 1.1a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm2.4-2.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z"/>
-          </svg>
-        </span>
-      </div>
-    </div>
+  <section class="statement">
+    <p class="reveal">
+      No CV, no contact form, no pitch. Just the things that
+      <em>reliably</em> eat a weekend &mdash; one page each.
+    </p>
   </section>
 
-  <!-- ─────────────────────────  03 · OUTDOORS  ───────────────────────── -->
-  <section class="panel panel--sky" id="outside">
-    <div class="panel__inner">
-      <div class="panel__copy">
-        <p class="eyebrow reveal">03 &mdash; Sport &amp; outdoors</p>
-        <!-- EDIT: put your actual sports here -->
-        <h2 class="reveal">Outside,<br>most days.</h2>
-        <p class="lede reveal">Early starts, long routes, and the good kind of tired. No screens, no notifications, just whatever the weather decides to do.</p>
-        <ul class="chips reveal">
-          <li>Trails</li><li>Court &amp; pitch</li><li>Long rides</li><li>Cold mornings</li>
-        </ul>
-      </div>
-
-      <div class="panel__art reveal">
-        <svg class="ridge" viewBox="0 0 600 380" role="img" aria-label="Illustration of mountains at sunrise">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%"  stop-color="#0a2540"/>
-              <stop offset="55%" stop-color="#2b5d8c"/>
-              <stop offset="100%" stop-color="#f0a868"/>
-            </linearGradient>
-            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5b7fa6"/><stop offset="100%" stop-color="#3d5c7d"/>
-            </linearGradient>
-            <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2f4d69"/><stop offset="100%" stop-color="#22384f"/>
-            </linearGradient>
-            <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#16202e"/><stop offset="100%" stop-color="#0b111a"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="380" fill="url(#sky)" rx="26"/>
-          <circle class="ridge__sun" cx="430" cy="250" r="42" fill="#ffd9a0" opacity=".95"/>
-          <path fill="url(#far)"  d="M0 250 90 176l72 60 66-52 84 74 92-66 96 84 100-58v162H0z"/>
-          <path fill="url(#mid)"  d="M0 292 108 214l86 66 78-44 96 78 110-62 122 84v44H0z"/>
-          <path fill="url(#near)" d="M0 330 130 268l96 50 92-32 108 58 174-46v82H0z"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────  04 · PHOTOGRAPHY / ART  ───────────────────────── -->
-  <section class="panel panel--light" id="frames">
-    <div class="panel__inner panel__inner--stack">
-      <div class="panel__copy panel__copy--center">
-        <p class="eyebrow reveal">04 &mdash; Art &amp; photography</p>
-        <!-- EDIT: replace the tiles below with real photos — see README -->
-        <h2 class="reveal">Frames worth keeping.</h2>
-        <p class="lede lede--center reveal">A camera roll that's mostly light, colour and accidents &mdash; plus a sketchbook that never quite fills up.</p>
-      </div>
-
-      <div class="gallery reveal">
-        <figure class="tile tile--wide g1"></figure>
-        <figure class="tile g2"></figure>
-        <figure class="tile g3"></figure>
-        <figure class="tile g4"></figure>
-        <figure class="tile g5"></figure>
-        <figure class="tile tile--wide g6"></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────  CURRENTLY  ───────────────────────── -->
-  <section class="currently" id="currently">
-    <div class="currently__inner">
-      <p class="eyebrow reveal">Currently</p>
-      <h2 class="reveal">On the go right now.</h2>
-      <!-- EDIT: three lines that change whenever you feel like it -->
-      <ul class="cards">
-        <li class="card reveal">
-          <span class="card__no">01</span>
-          <h3>Learning a new song</h3>
-          <p>Slowly. Then all at once, hopefully.</p>
+  <section class="hub" id="all">
+    <p class="micro reveal">All 8</p>
+    <ul class="cards">
+        <li class="reveal">
+          <a class="card" href="piano.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAAwAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAAwAFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHlTPe0qXNciv/aAAgBAQABBQIqipb2nvTit4YkW8cd4IoxFEqQg//aAAgBAxEBPwHT/9oACAECEQE/AdP/2gAIAQEABj8C0T/glnA0p6vAByKkSAU/s6NKU+QdH//EADMQAQADAAICAgICAwEBAAACCwERACExQVFhcYGRobHB8NEQ4fEgMEBQYHCAkKCwwNDg/9oACAEBAAE/IQRKPP8AS0kp0ZBEj7oudHfn8WPEiPkmyRwFxgv/2gAMAwEAAhEDEQAAEOLP/8QAMxEBAQEAAwABAgUFAQEAAQEJAQARITEQQVFhIHHwkYGhsdHB4fEwQFBgcICQoLDA0OD/2gAIAQMRAT8Q8//aAAgBAhEBPxDz/9oACAEBAAE/EIg4NULByg7V0NUs7QLFrc0oryyBYyaLsCnISnmeLFOAFZX5q8KHkf6b/9k=');--ar:1400/880">
+              <img src="img/piano-keys-800.jpg" width="800"
+                   height="503"
+                   alt="Close-up of piano keys in high-contrast black and white" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">01</span>
+            <h2 class="card__name">Piano</h2>
+            <p class="card__blurb">One bar at a time.</p>
+          </a>
         </li>
-        <li class="card reveal">
-          <span class="card__no">02</span>
-          <h3>Chasing a personal best</h3>
-          <p>The clock has been rude about it so far.</p>
+        <li class="reveal">
+          <a class="card" href="math.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAAsAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAAsAFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAFrKQKXEssD/9oACAEBAAEFAg6vIPyPsv8A/9oACAEDEQE/AdP/2gAIAQIRAT8B0//aAAgBAQAGPwL7le3/xAAzEAEAAwACAgICAgMBAQAAAgsBEQAhMUFRYXGBkaGxwfDREOHxIDBAUGBwgJCgsMDQ4P/aAAgBAQABPyExc076cvu83Yvbf//aAAwDAQACEQMRAAAQ3R//xAAzEQEBAQADAAECBQUBAQABAQkBABEhMRBBUWEgcfCRgaGx0cHh8TBAUGBwgJCgsMDQ4P/aAAgBAxEBPxA8/9oACAECEQE/EHz/2gAIAQEAAT8QMoYylZfFKI0Z6vJ9/wAqD3iH7qp8j/N//9k=');--ar:1400/788">
+              <img src="img/math-blackboard-800.jpg" width="800"
+                   height="450"
+                   alt="A blackboard densely covered in handwritten equations" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">02</span>
+            <h2 class="card__name">Math</h2>
+            <p class="card__blurb">Problems that won't budge.</p>
+          </a>
         </li>
-        <li class="card reveal">
-          <span class="card__no">03</span>
-          <h3>Filling a sketchbook</h3>
-          <p>Nine pages down. Plenty to go.</p>
+        <li class="reveal">
+          <a class="card" href="science.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAA0AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAA0AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHgrWje1XbY3//aAAgBAQABBQKFHMWuFGLSooKrlakv/9oACAEDEQE/AdP/2gAIAQIRAT8B0//aAAgBAQAGPwLF8KHtkl49v//EADMQAQADAAICAgICAwEBAAACCwERACExQVFhcYGRobHB8NEQ4fEgMEBQYHCAkKCwwNDg/9oACAEBAAE/IY9XM9D/AJPSG5AE9/8AP//aAAwDAQACEQMRAAAQyM//xAAzEQEBAQADAAECBQUBAQABAQkBABEhMRBBUWEgcfCRgaGx0cHh8TBAUGBwgJCgsMDQ4P/aAAgBAxEBPxDz/9oACAECEQE/EObL/9oACAEBAAE/EDASQseaRMHOMQNF8j/w/Aaj83BscQeD/n//2Q==');--ar:1400/933">
+              <img src="img/science-petri-800.jpg" width="800"
+                   height="533"
+                   alt="A petri dish of colonies photographed against black" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">03</span>
+            <h2 class="card__name">Science</h2>
+            <p class="card__blurb">Reading past the summary.</p>
+          </a>
         </li>
-      </ul>
-    </div>
+        <li class="reveal">
+          <a class="card" href="words.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAA0AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAA0AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAG35cCc9KJRpDf/2gAIAQEAAQUCXZ2q3eWUMEYVK0bnOXcT81NH/9oACAEDEQE/AYxt2P8A/9oACAECEQE/ASXc/wD/2gAIAQEABj8C1QHnGSD6PQuigGBSnb//xAAzEAEAAwACAgICAgMBAQAAAgsBEQAhMUFRYXGBkaGxwfDREOHxIDBAUGBwgJCgsMDQ4P/aAAgBAQABPyHiF8ZZhoxrKvXD5rsxPfFgfNV2ZoG//9oADAMBAAIRAxEAABC63//EADMRAQEBAAMAAQIFBQEBAAEBCQEAESExEEFRYSBx8JGBobHRweHxMEBQYHCAkKCwwNDg/9oACAEDEQE/EFQ/Fn63/9oACAECEQE/EDC39L//2gAIAQEAAT8QPhh1d/1FgbCFLQvz1QJEeK6QNAUfimcyVJKAlnabPHV//9k=');--ar:1400/933">
+              <img src="img/words-notebook-800.jpg" width="800"
+                   height="533"
+                   alt="An open blank notebook with a pen and pencils on a wooden desk" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">04</span>
+            <h2 class="card__name">Words</h2>
+            <p class="card__blurb">More started than finished.</p>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="card" href="frames.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAB4AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAB4AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHjsVKO2x4p0xt2QOhcg//aAAgBAQABBQJKCt4Edk6MkVo+WvEccg/eF0xQ+h//2gAIAQMRAT8BaT/Rt//aAAgBAhEBPwFtH9dP/9oACAEBAAY/AtPuadqkad8e3B//xAAzEAEAAwACAgICAgMBAQAAAgsBEQAhMUFRYXGBkaGxwfDREOHxIDBAUGBwgJCgsMDQ4P/aAAgBAQABPyF6DME15RYr0vEbFXhH3NbDSMc1QZ4rLSbLEi/JSOb+7//aAAwDAQACEQMRAAAQM0QA/8QAMxEBAQEAAwABAgUFAQEAAQEJAQARITEQQVFhIHHwkYGhsdHB4fEwQFBgcICQoLDA0OD/2gAIAQMRAT8QQOPIFGav/9oACAECEQE/ENfCeZhf/9oACAEBAAE/EG84i9BZwign/kjOeAoYkmGw9Rwa+jNQYp3y4CY+q69h/VZIsyIQoxh8UXU9dP8AVhy+ZU/q/wD/2Q==');--ar:1400/2100">
+              <img src="img/frames-camera-800.jpg" width="800"
+                   height="1200"
+                   alt="An old folding camera photographed in low light" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">05</span>
+            <h2 class="card__name">Frames</h2>
+            <p class="card__blurb">Mostly light and accidents.</p>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="card" href="play.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAA0AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAA0AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHjOk4uKt5o4r//2gAIAQEAAQUChjyJRaJjzhLSS6kdv//aAAgBAxEBPwHT/9oACAECEQE/AdP/2gAIAQEABj8CDyyKvl2o6dv/xAAzEAEAAwACAgICAgMBAQAAAgsBEQAhMUFRYXGBkaGxwfDREOHxIDBAUGBwgJCgsMDQ4P/aAAgBAQABPyFDME+bKzDwymyI+Wsd85d5cmzf/9oADAMBAAIRAxEAABAzT//EADMRAQEBAAMAAQIFBQEBAAEBCQEAESExEEFRYSBx8JGBobHRweHxMEBQYHCAkKCwwNDg/9oACAEDEQE/EPP/2gAIAQIRAT8Q8//aAAgBAQABPxBwOi+B3UomcAwTzZ8vfECWAEG0eGxlzo9ndUu3/9k=');--ar:1400/933">
+              <img src="img/play-controller-800.jpg" width="800"
+                   height="533"
+                   alt="Macro photograph of a game controller thumbstick" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">06</span>
+            <h2 class="card__name">Play</h2>
+            <p class="card__blurb">Then taking it apart.</p>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="card" href="outside.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAA8AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAA8AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAFwTg4bP0PecpB//9oACAEBAAEFAvfGLt+8MKQ+YkMzP//aAAgBAxEBPwHeXdJ//9oACAECEQE/Adoai//aAAgBAQAGPwLg+D4PWr0r2//EADMQAQADAAICAgICAwEBAAACCwERACExQVFhcYGRobHB8NEQ4fEgMEBQYHCAkKCwwNDg/9oACAEBAAE/IY9D81Hk/TfnveVMmyLJf//aAAwDAQACEQMRAAAQP2//xAAzEQEBAQADAAECBQUBAQABAQkBABEhMRBBUWEgcfCRgaGx0cHh8TBAUGBwgJCgsMDQ4P/aAAgBAxEBPxD6F9q//9oACAECEQE/EJ+9f//aAAgBAQABPxAV/wAP8VrgPGn9X2BqJmeIA/ukjAPL/qqcB+X+W//Z');--ar:1400/1050">
+              <img src="img/outside-ridges-800.jpg" width="800"
+                   height="600"
+                   alt="Layered blue mountain ridges rising above low cloud" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">07</span>
+            <h2 class="card__name">Outside</h2>
+            <p class="card__blurb">The good kind of tired.</p>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="card" href="cars.html">
+            <figure class="shot card__shot" style="--lqip:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABSgAwAEAAAAAQAAAB4AAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIAB4AFAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAHz9HofCKzfbV6PxNpUwYbaP//aAAgBAQABBQIpUnvNpHIEjstQdwKKcsxr7Sn/AP/aAAgBAxEBPwHs/9oACAECEQE/Aez/2gAIAQEABj8C6hTurIV0fT2xLxBqB3r2/8QAMxABAAMAAgICAgIDAQEAAAILAREAITFBUWFxgZGhscHw0RDh8SAwQFBgcICQoLDA0OD/2gAIAQEAAT8hZhPl/wBgY4KJJqwth8/8WOpcAcDz9/8AMA5q8A/5/9oADAMBAAIRAxEAABDLxXz/xAAzEQEBAQADAAECBQUBAQABAQkBABEhMRBBUWEgcfCRgaGx0cHh8TBAUGBwgJCgsMDQ4P/aAAgBAxEBPxAfDz//2gAIAQIRAT8Q83z/2gAIAQEAAT8QnGPAj/qlhhgJDMahIGghH/3/AIX0po+6hFTgQDo8mP8AiYsQ1vkRKiSKnf8Az//Z');--ar:1400/2099">
+              <img src="img/cars-headlight-800.jpg" width="800"
+                   height="1199"
+                   alt="Close-up of a vintage car headlight against a black background" loading="lazy" decoding="async">
+            </figure>
+            <span class="card__no">08</span>
+            <h2 class="card__name">Cars</h2>
+            <p class="card__blurb">Old shapes, loud Sundays.</p>
+          </a>
+        </li>
+    </ul>
+  </section>
+
+  <section class="now" id="currently">
+    <p class="micro reveal">Currently</p>
+    <!-- EDIT: three lines, change them whenever -->
+    <ol class="now__list">
+      <li class="reveal"><span class="now__no">01</span><span class="now__what">Learning a new piece</span><span class="now__note">Slowly. Then all at once, hopefully.</span></li>
+      <li class="reveal"><span class="now__no">02</span><span class="now__what">Chasing a personal best</span><span class="now__note">The clock has been rude about it.</span></li>
+      <li class="reveal"><span class="now__no">03</span><span class="now__what">Filling a sketchbook</span><span class="now__note">Nine pages down, plenty to go.</span></li>
+    </ol>
   </section>
 
 </main>
 
 <footer class="foot">
   <p>Made for fun. Hosted on the open web.</p>
-  <p class="foot__year"><span id="year">2026</span></p>
+  <p><span id="year">2026</span> &middot; Photographs via Unsplash</p>
 </footer>
 
 <script src="main.js" defer></script>

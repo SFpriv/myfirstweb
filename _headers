@@ -7,6 +7,10 @@
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), camera=(), microphone=(), interest-cohort=()
 
+# Photos are content-addressed by name — safe to cache hard.
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /styles.css
   Cache-Control: public, max-age=3600
 

@@ -1,447 +1,741 @@
-/* =========================================================
-   Hobbies — stylesheet
-   Sections are ordered the same way they appear in index.html
-   ========================================================= */
+/* ==========================================================
+   Hobbies — minimalist, image-led, light/dark.
+   Order follows index.html top to bottom.
+   ========================================================== */
+
+/* ── Theme tokens ─────────────────────────────────────────
+   Light is the default. Dark arrives two ways: the system
+   preference, or an explicit data-theme set by the toggle.
+   Both are spelled out so either can win.                  */
 
 :root {
-  --ink:        #1d1d1f;
-  --ink-soft:   #6e6e73;
-  --paper:      #fbfbfd;
-  --paper-2:    #f5f5f7;
-  --night:      #000000;
-  --night-soft: #86868b;
-  --night-ink:  #f5f5f7;
-  --accent:     #0071e3;
+  --bg:      #ffffff;
+  --surface: #f4f4f5;
+  --text:    #0a0a0b;
+  --muted:   #71717a;
+  --line:    rgba(0, 0, 0, 0.12);
+  --veil:    rgba(0, 0, 0, 0.42);
+  --blur-bg: rgba(255, 255, 255, 0.72);
 
-  --max:   1120px;
-  --pad:   clamp(22px, 5vw, 40px);
-  --bay:   clamp(88px, 12vw, 168px);   /* vertical section rhythm */
-  --round: 22px;
+  --max:  1240px;
+  --pad:  clamp(20px, 4.5vw, 46px);
+  --bay:  clamp(88px, 13vw, 190px);
+  --r:    2px;
 
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
           "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:      #0a0a0b;
+    --surface: #141416;
+    --text:    #f4f4f5;
+    --muted:   #8e8e96;
+    --line:    rgba(255, 255, 255, 0.14);
+    --veil:    rgba(0, 0, 0, 0.46);
+    --blur-bg: rgba(10, 10, 11, 0.68);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:      #0a0a0b;
+  --surface: #141416;
+  --text:    #f4f4f5;
+  --muted:   #8e8e96;
+  --line:    rgba(255, 255, 255, 0.14);
+  --veil:    rgba(0, 0, 0, 0.46);
+  --blur-bg: rgba(10, 10, 11, 0.68);
+}
+
+/* ── Liquid Glass material ────────────────────────────────
+   Only the navigation layer uses this — nav, guider, toggle.
+   Content stays opaque, and nothing glass nests inside glass:
+   backdrop-filter samples what's painted behind it, so a glass
+   child re-samples its blurred parent and compounds into grey.
+
+   saturate() is the load-bearing part. Blur alone averages
+   toward grey and the surface goes dead; boosting saturation
+   is what makes colour glow through it.                     */
+
+:root {
+  --glass-blur: 20px;
+  --glass-sat:  180%;
+  --glass-fill: rgba(255, 255, 255, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-edge-fade: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+  /* Over photography the material runs Clear, which has no adaptive
+     behaviour — so it carries its own dimming or text fails on a
+     bright frame. */
+  --glass-media: rgba(10, 10, 12, 0.30);
+  --glass-media-edge: rgba(255, 255, 255, 0.22);
+
+  /* Thickness. A blur alone reads as a flat pane; real glass has a body,
+     so light bounces off the inside of the far wall (the bottom lip) and
+     concentrates as it exits the rim (the caustic). */
+  --glass-lip: rgba(255, 255, 255, 0.10);
+  --glass-caustic: rgba(255, 255, 255, 0.26);
+
+  /* 0→1, slid along the rim by pointer/scroll in main.js. A static
+     highlight is the thing that most gives away a painted-on fake. */
+  --spec: 0.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-fill: rgba(22, 22, 24, 0.62);
+    --glass-edge: rgba(255, 255, 255, 0.26);
+    --glass-edge-fade: rgba(255, 255, 255, 0.02);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.50);
+    --glass-media: rgba(6, 6, 8, 0.34);
+    --glass-lip: rgba(255, 255, 255, 0.05);
+    --glass-caustic: rgba(255, 255, 255, 0.13);
+  }
+}
+:root[data-theme="dark"] {
+  --glass-fill: rgba(22, 22, 24, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.26);
+  --glass-edge-fade: rgba(255, 255, 255, 0.02);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.50);
+  --glass-media: rgba(6, 6, 8, 0.34);
+  --glass-lip: rgba(255, 255, 255, 0.05);
+  --glass-caustic: rgba(255, 255, 255, 0.13);
+}
+
+/* Unsupported backdrop-filter must not degrade to transparent text —
+   that's a legibility failure, not a cosmetic one. One override,
+   every glass surface, because they all run off these tokens. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-fill:  rgba(255, 255, 255, 0.94);
+    --glass-media: rgba(10, 10, 12, 0.72);
+  }
+  :root[data-theme="dark"] { --glass-fill: rgba(22, 22, 24, 0.94); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --glass-fill: rgba(22, 22, 24, 0.94); }
+  }
+}
+
+/* ── Base ─────────────────────────────────────────────── */
 
 * { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;          /* clears the sticky nav on anchor jumps */
+  scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
 }
 
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.028em; line-height: 1.06; }
-p  { margin: 0; }
-ul { margin: 0; padding: 0; list-style: none; }
-a  { color: inherit; text-decoration: none; }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -0.042em; line-height: 0.95; }
+p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
 
 .skip-link {
-  position: absolute; left: -9999px; top: 0;
-  background: var(--accent); color: #fff;
-  padding: 12px 18px; border-radius: 0 0 10px 0; z-index: 200;
+  position: absolute; left: -9999px; top: 0; z-index: 300;
+  background: var(--text); color: var(--bg); padding: 12px 18px;
 }
 .skip-link:focus { left: 0; }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-/* ── Nav ─────────────────────────────────────────────── */
-
-.nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(251, 251, 253, 0.72);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.nav__inner {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--pad);
-  height: 52px;
-  display: flex; align-items: center; gap: clamp(16px, 4vw, 38px);
-}
-
-.nav__mark { display: flex; color: var(--ink); opacity: 0.85; }
-.nav__mark:hover { opacity: 1; }
-
-.nav__links { display: flex; gap: clamp(16px, 4vw, 38px); margin-left: auto; }
-
-.nav__links a {
-  font-size: 13px; letter-spacing: -0.005em;
-  color: var(--ink); opacity: 0.82;
-  transition: opacity 0.2s var(--ease);
-}
-.nav__links a:hover { opacity: 1; }
-
-/* ── Shared bits ─────────────────────────────────────── */
-
-.eyebrow {
-  font-size: 13px; font-weight: 600;
-  letter-spacing: 0.02em; text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 18px;
+.micro {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted);
 }
 
 .lede {
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.5;
-  color: var(--ink-soft);
-  max-width: 46ch;
   margin-top: 22px;
-}
-.lede--center { margin-left: auto; margin-right: auto; }
-
-.btn {
-  display: inline-flex; align-items: center;
-  background: var(--accent); color: #fff;
-  font-size: 16px; padding: 12px 24px;
-  border-radius: 980px;
-  transition: background 0.22s var(--ease), transform 0.22s var(--ease);
-}
-.btn:hover { background: #0077ed; transform: translateY(-1px); }
-
-.btn--ghost {
-  background: none; color: var(--accent);
-  padding: 12px 6px;
-}
-.btn--ghost:hover { background: none; text-decoration: underline; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
-
-.chips li {
-  font-size: 13px; padding: 7px 15px;
-  border-radius: 980px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.82);
-}
-.chips--light li {
-  border-color: rgba(0, 0, 0, 0.14);
-  color: var(--ink-soft);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.58;
+  color: var(--muted);
+  max-width: 44ch;
 }
 
-/* ── Hero ────────────────────────────────────────────── */
+/* ── Scroll progress ──────────────────────────────────── */
 
-.hero {
-  position: relative;
-  min-height: clamp(560px, 88vh, 860px);
-  display: grid; place-items: center;
-  text-align: center;
-  padding: var(--bay) var(--pad);
-  background: var(--paper);
-  overflow: hidden;
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 200;
+  pointer-events: none;
+}
+.progress span {
+  display: block; height: 100%; width: 100%;
+  background: var(--text);
+  transform: scaleX(0); transform-origin: 0 50%;
 }
 
-.hero__glow {
-  position: absolute; top: 8%; left: 50%;
-  width: min(820px, 130vw); aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(circle at 50% 50%,
-              rgba(0, 113, 227, 0.20) 0%,
-              rgba(120, 90, 255, 0.13) 34%,
-              rgba(255, 255, 255, 0) 68%);
-  filter: blur(14px);
-  animation: drift 16s ease-in-out infinite alternate;
+/* ── Nav ──────────────────────────────────────────────── */
+/* Glass from the first pixel. Over the hero photo it runs the Clear
+   variant with its own dimming; once the hero is behind you it swaps
+   to Regular, which adapts to the theme.                   */
+
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 150;
+  color: #fff;
+
+  /* Clear over the hero photo, carrying its own dimming */
+  background: var(--glass-media);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border-bottom: 1px solid var(--glass-media-edge);
+  /* A full-bleed bar has no side edges to catch light, so the specular
+     highlight is a top hairline instead of the full gradient rim.
+     The second inset is the bottom lip — light bouncing off the inside
+     of the far wall, which is what gives the pane apparent thickness. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+              inset 0 -1px 0 var(--glass-lip);
+
+  /* Everything here animates except blur — transitioning the radius
+     forces a full backdrop re-sample every frame. */
+  transition: color 0.35s var(--ease), background 0.35s var(--ease),
+              border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+/* A bright spot that travels along the top edge as you move or scroll.
+   Only background-position changes, so this stays cheap. */
+.nav::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%, var(--glass-caustic) 50%, transparent 100%);
+  background-size: 42% 100%;
+  background-repeat: no-repeat;
+  background-position: calc(var(--spec) * 100%) 0;
   pointer-events: none;
 }
 
-@keyframes drift {
-  from { transform: translateX(-50%) translateY(0)     scale(1);    }
-  to   { transform: translateX(-50%) translateY(-26px) scale(1.09); }
+/* Past the hero it becomes Regular: adaptive, tuned to the theme. */
+.nav.is-solid {
+  color: var(--text);
+  background: var(--glass-fill);
+  border-bottom-color: var(--line);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
 }
 
-.hero__inner { position: relative; max-width: 900px; }
-
-.hero__title {
-  font-size: clamp(48px, 9.2vw, 104px);
-  letter-spacing: -0.038em;
+/* Adaptive tone. Over a bright photo — piano keys, a pastel sky — the
+   material flips to a light pane with dark text, which is how Regular
+   glass behaves on iOS. The state is a class, never data-tone, so the
+   probe in main.js can't accidentally sample the nav's own attribute. */
+.nav.tone-bright:not(.is-solid) {
+  color: #0a0a0b;
+  background: rgba(255, 255, 255, 0.44);
+  border-bottom-color: rgba(0, 0, 0, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.05);
 }
+.nav.tone-bright:not(.is-solid) .toggle {
+  border-color: rgba(0, 0, 0, 0.20);
+  background: rgba(255, 255, 255, 0.38);
+}
+.nav.tone-bright:not(.is-solid) .toggle:hover { background: rgba(255, 255, 255, 0.6); }
+.nav.tone-bright:not(.is-solid)::after { --glass-caustic: rgba(255, 255, 255, 0.75); }
+
+.nav__inner {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--pad); height: 60px;
+  display: flex; align-items: center; gap: 20px;
+}
+
+.nav__mark { display: flex; opacity: 0.9; }
+.nav__mark:hover { opacity: 1; }
+
+.nav__links { display: flex; gap: clamp(14px, 2.6vw, 30px); margin-left: auto; }
+
+.nav__links a {
+  font-size: 13px; opacity: 0.78;
+  transition: opacity 0.2s var(--ease);
+}
+.nav__links a:hover { opacity: 1; }
+.nav__links span {
+  font-size: 10px; letter-spacing: 0.08em;
+  opacity: 0.6; margin-right: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page you're on stays lit, so the nav doubles as a position marker. */
+.nav__links a[aria-current="page"] { opacity: 1; }
+.nav__links a[aria-current="page"] span { opacity: 1; }
+
+/* Sits inside the glass nav, so it's a flat tint — a second
+   backdrop-filter here would sample the already-blurred bar. */
+.toggle {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit; cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s var(--ease), background 0.2s var(--ease);
+}
+.toggle:hover { opacity: 1; background: rgba(255, 255, 255, 0.24); }
+.nav.is-solid .toggle {
+  border-color: var(--line);
+  background: transparent;
+}
+.nav.is-solid .toggle:hover { background: var(--surface); }
+.toggle svg { grid-area: 1 / 1; }
+
+/* Show the icon for the mode you'd switch *to* */
+.toggle__moon { display: none; }
+:root[data-theme="dark"] .toggle__sun { display: none; }
+:root[data-theme="dark"] .toggle__moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .toggle__sun  { display: none; }
+  :root:not([data-theme="light"]) .toggle__moon { display: block; }
+}
+
+/* ── Image component ──────────────────────────────────── */
+/* .shot holds the aspect box + a blurred base64 placeholder.
+   .shot__par is the parallax layer. The <img> fades in over
+   the placeholder and settles out of a slight scale.       */
+
+.shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ar, 3 / 2);
+  border-radius: var(--r);
+  background-image: var(--lqip);
+  background-size: cover;
+  background-position: center;
+  background-color: var(--surface);
+}
+
+.shot__par { position: absolute; inset: -7% 0; will-change: transform; }
+
+.shot img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  opacity: 0; transform: scale(1.07);
+  transition: opacity 0.9s var(--ease), transform 1.5s var(--ease);
+}
+.shot.is-ready img { opacity: 1; }
+.shot.is-in    img { transform: scale(1); }
+
+/* ── Hero ─────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--pad) clamp(34px, 6vw, 64px);
+  color: #fff;
+  overflow: hidden;
+}
+
+.shot--hero {
+  position: absolute; inset: 0;
+  aspect-ratio: auto; border-radius: 0;
+}
+
+.hero__veil {
+  position: absolute; inset: 0;
+  /* The lower gradient is what the hero copy sits on. It has to hold
+     white text against the *brightest* frame the photo might show, not
+     the average one — a pastel sky will wash out thin type otherwise. */
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 30%),
+    linear-gradient(to top,    rgba(0,0,0,0.88) 0%,
+                               rgba(0,0,0,0.80) 30%,
+                               rgba(0,0,0,0.66) 52%,
+                               rgba(0,0,0,0.52) 70%,
+                               rgba(0,0,0,0.32) 84%,
+                               rgba(0,0,0,0) 96%);
+}
+
+.hero__copy { position: relative; max-width: var(--max); margin: 0 auto; width: 100%; }
+
+.hero h1 {
+  margin-top: 20px;
+  font-size: clamp(50px, 10.5vw, 148px);
+  letter-spacing: -0.048em;
+  line-height: 0.9;
+}
+
+.hero .micro { color: rgba(255, 255, 255, 0.88); }
 
 .hero__sub {
-  margin: 26px auto 0;
-  max-width: 30ch;
-  font-size: clamp(19px, 2vw, 25px);
-  line-height: 1.38;
-  color: var(--ink-soft);
-  letter-spacing: -0.015em;
+  margin-top: 26px;
+  max-width: 34ch;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.hero__cta {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  align-items: center; gap: 12px 26px;
-  margin-top: 40px;
-}
-
-.hero__hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); }
-
-.hero__mouse {
-  display: block; width: 25px; height: 40px;
-  border: 1.6px solid rgba(0, 0, 0, 0.26);
-  border-radius: 14px;
+.hero__foot {
   position: relative;
+  max-width: var(--max); margin: clamp(34px, 5vw, 58px) auto 0; width: 100%;
+  display: flex; align-items: center; gap: 14px;
 }
-.hero__wheel {
-  position: absolute; top: 8px; left: 50%; margin-left: -1.5px;
-  width: 3px; height: 7px; border-radius: 2px;
-  background: rgba(0, 0, 0, 0.42);
-  animation: wheel 1.9s ease-in-out infinite;
+.hero__foot .micro { color: rgba(255, 255, 255, 0.7); }
+
+.hero__rule {
+  flex: 1; height: 1px; max-width: 90px;
+  background: rgba(255, 255, 255, 0.45);
+  transform-origin: left;
+  animation: rule 2.4s var(--ease) infinite;
 }
-@keyframes wheel {
-  0%, 100% { transform: translateY(0);   opacity: 1;   }
-  60%      { transform: translateY(11px); opacity: 0;  }
+@keyframes rule {
+  0%, 100% { transform: scaleX(0.25); opacity: 0.5; }
+  50%      { transform: scaleX(1);    opacity: 1;   }
 }
 
-/* ── Panels ──────────────────────────────────────────── */
+/* ── Statement ────────────────────────────────────────── */
 
-.panel { padding: var(--bay) var(--pad); }
-
-.panel--dark  { background: var(--night); color: var(--night-ink); }
-.panel--dark  .lede { color: var(--night-soft); }
-.panel--light { background: var(--paper-2); }
-.panel--sky   { background: #0a1420; color: var(--night-ink); }
-.panel--sky   .lede { color: #9db2c8; }
-
-.panel__inner {
+.statement {
   max-width: var(--max); margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(40px, 6vw, 84px);
-}
-
-.panel--flip .panel__copy { order: 2; }
-
-.panel__inner--stack { grid-template-columns: 1fr; }
-
-.panel__copy--center { text-align: center; max-width: 620px; margin: 0 auto; }
-
-.panel h2 { font-size: clamp(34px, 5vw, 58px); }
-
-.panel__art { position: relative; display: grid; place-items: center; }
-
-/* ── 01 · Equalizer ──────────────────────────────────── */
-
-.eq {
-  display: flex; align-items: flex-end; gap: 5px;
-  height: 260px; width: 100%; max-width: 440px;
-  padding: 34px; border-radius: var(--round);
-  background: linear-gradient(160deg, #1c1c1e, #0a0a0b);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.eq__bar {
-  flex: 1;
-  min-height: 8px;
-  border-radius: 3px;
-  background: linear-gradient(to top, var(--accent), #7aa8ff);
-  transform-origin: bottom;
-  animation: pulse 1.25s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-
-@keyframes pulse {
-  from { height: 12%; opacity: 0.55; }
-  to   { height: 96%; opacity: 1;    }
-}
-
-/* ── 02 · Code window ────────────────────────────────── */
-
-.window {
-  width: 100%; max-width: 430px;
-  border-radius: 14px;
-  background: #1d1d1f;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.24), 0 3px 10px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-  transform: perspective(1200px) rotateY(-7deg) rotateX(3deg);
-}
-
-.window__bar {
-  display: flex; gap: 7px; align-items: center;
-  padding: 12px 15px;
-  background: #2c2c2e;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.dot { width: 11px; height: 11px; border-radius: 50%; }
-.dot--r { background: #ff5f57; }
-.dot--y { background: #febc2e; }
-.dot--g { background: #28c840; }
-
-.window__body { padding: 22px 24px 30px; }
-
-.code {
-  font-family: var(--mono);
-  font-size: 13.5px; line-height: 1.85;
-  color: #e6e6e6;
-  white-space: pre;
-}
-.c-key { color: #ff7ab2; }
-.c-var { color: #9ad4ff; }
-.c-str { color: #a8e06a; }
-.c-com { color: #7c7c82; font-style: italic; }
-
-.caret {
-  display: inline-block; width: 7px; height: 15px;
-  background: var(--accent); vertical-align: -2px;
-  animation: blink 1.1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-
-.badge {
-  position: absolute; right: 4%; bottom: 2%;
-  display: grid; place-items: center;
-  width: 56px; height: 56px;
-  border-radius: 18px;
-  background: #fff; color: var(--accent);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
-}
-
-/* ── 03 · Mountains ──────────────────────────────────── */
-
-.ridge {
-  width: 100%; max-width: 520px;
-  border-radius: var(--round);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.42);
-}
-.ridge__sun { animation: rise 9s ease-in-out infinite alternate; }
-@keyframes rise {
-  from { transform: translateY(10px); opacity: 0.82; }
-  to   { transform: translateY(-8px); opacity: 1;    }
-}
-
-/* ── 04 · Gallery ────────────────────────────────────── */
-
-.gallery {
-  margin-top: 62px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 190px;
-  gap: 14px;
-}
-
-.tile {
-  margin: 0;
-  border-radius: 16px;
-  overflow: hidden;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-.tile:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16); }
-
-/* Two wide tiles on opposite corners keep the grid a filled rectangle */
-.tile--wide { grid-column: span 2; }
-
-/* Placeholder art — see README for swapping in real photos */
-.g1 { background: linear-gradient(135deg, #ff9a6c, #ff5f8d 55%, #a54bff); }
-.g2 { background: linear-gradient(150deg, #4facfe, #00f2fe); }
-.g3 { background: linear-gradient(160deg, #0a2540, #2b5d8c 60%, #f0a868); }
-.g4 { background: linear-gradient(140deg, #43e97b, #38f9d7); }
-.g5 { background: linear-gradient(180deg, #30cfd0, #330867); }
-.g6 { background: linear-gradient(135deg, #f6d365, #fda085); }
-
-/* ── Currently ───────────────────────────────────────── */
-
-.currently {
-  background: var(--paper);
   padding: var(--bay) var(--pad);
-  text-align: center;
 }
-.currently__inner { max-width: var(--max); margin: 0 auto; }
-.currently h2 { font-size: clamp(30px, 4vw, 46px); }
+.statement p {
+  max-width: 17ch;
+  font-size: clamp(23px, 3.5vw, 46px);
+  line-height: 1.22;
+  letter-spacing: -0.033em;
+  font-weight: 500;
+}
+.statement em { font-style: italic; color: var(--muted); }
+
+/* ── Hub: the card grid on index.html ─────────────────── */
+
+.hub {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--pad) var(--bay);
+}
 
 .cards {
-  margin-top: 58px;
+  margin-top: 30px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
 }
 
-.card {
-  text-align: left;
-  padding: 34px 30px 38px;
-  border-radius: var(--round);
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+.card { display: block; color: inherit; }
+
+.card__shot {
+  aspect-ratio: 4 / 5;          /* uniform tiles regardless of photo shape */
+  margin-bottom: 14px;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.09); }
+.card__shot img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  opacity: 1;                    /* hub tiles skip the fade — they're small */
+  transform: scale(1);
+  transition: transform .6s var(--ease);
+}
+.card:hover .card__shot img { transform: scale(1.04); }
 
 .card__no {
-  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
-  color: var(--accent);
+  font-size: 11px; color: var(--muted);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.08em;
 }
-.card h3 { margin-top: 16px; font-size: 21px; letter-spacing: -0.018em; }
-.card p  { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
+.card__name {
+  margin-top: 4px;
+  font-size: clamp(19px, 1.9vw, 24px);
+  letter-spacing: -0.03em;
+}
+.card__blurb { margin-top: 3px; font-size: 14px; color: var(--muted); }
 
-/* ── Footer ──────────────────────────────────────────── */
+/* ── Hobby page: hero + reading column ────────────────── */
+
+.phero {
+  position: relative;
+  min-height: 82svh;
+  display: flex; align-items: flex-end;
+  padding: 0 var(--pad) clamp(34px, 6vw, 62px);
+  color: #fff;
+  overflow: hidden;
+}
+.phero__copy { position: relative; max-width: var(--max); margin: 0 auto; width: 100%; }
+.phero .micro { color: rgba(255, 255, 255, 0.75); }
+.phero h1 {
+  margin-top: 16px;
+  font-size: clamp(44px, 8vw, 108px);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.read {
+  max-width: var(--max); margin: 0 auto;
+  padding: var(--bay) var(--pad);
+}
+.read__inner {
+  max-width: 620px;
+  margin-left: auto; margin-right: auto;
+}
+.read .lede {
+  margin-top: 0;
+  font-size: clamp(19px, 2.1vw, 26px);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  max-width: none;
+}
+
+.meta { margin-top: 40px; }
+.meta li {
+  display: flex; justify-content: space-between; gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.meta li span:first-child { color: var(--muted); }
+
+/* ── Gallery ──────────────────────────────────────────── */
+
+.plates {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--pad) var(--bay);
+}
+.plates__grid {
+  margin-top: 26px;
+  columns: 3; column-gap: 14px;
+}
+.plate {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  transition: opacity 0.4s var(--ease);
+}
+.plates__grid:hover .plate:not(:hover) { opacity: 0.55; }
+
+/* ── Guider: step between hobby pages ─────────────────── */
+/* Also driven by the left/right arrow keys — see main.js. */
+
+.guider {
+  position: fixed;
+  left: 50%; bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 140;
+  display: flex; align-items: center; gap: 4px;
+  padding: 7px;
+  max-width: calc(100vw - 2 * var(--pad));
+
+  border-radius: 999px;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  /* Outer shadow lifts it; the two insets are the top specular and the
+     bottom lip, which together read as thickness rather than a decal. */
+  box-shadow: var(--glass-shadow),
+              0 2px 8px rgba(0, 0, 0, 0.06),
+              inset 0 1px 0 var(--glass-edge),
+              inset 0 -1px 0 var(--glass-lip);
+}
+
+/* Caustics: light concentrating as it exits the curved rim, brightest
+   just inside the top and bottom edges and clear through the middle. */
+.guider::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 140% at 50% -30%, var(--glass-caustic), transparent 58%),
+    radial-gradient(120% 140% at 50% 130%, var(--glass-lip), transparent 58%);
+  pointer-events: none;
+}
+
+/* Detached on all sides, so unlike the nav this one earns the full
+   specular rim: bright where light lands, fading away from it. The
+   mask pair punches out the middle so only the 1px edge paints. */
+.guider::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  /* Travelling highlight layered over the static rim, so the bright
+     point slides around the edge instead of sitting still. */
+  background:
+    linear-gradient(90deg, transparent 0%, var(--glass-caustic) 50%, transparent 100%)
+      calc(var(--spec) * 100%) 0 / 45% 100% no-repeat,
+    linear-gradient(150deg,
+      var(--glass-edge) 0%,
+      var(--glass-edge-fade) 38%,
+      var(--glass-edge-fade) 62%,
+      var(--glass-edge) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Pills inside the dock are flat tints — no nested glass.
+   position:relative keeps them painting above the caustic layer, which
+   is absolutely positioned and would otherwise wash over the labels. */
+.guider__step, .guider__all { position: relative; }
+
+.guider__step {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .25s var(--ease);
+}
+.guider__step:hover { background: var(--glass-edge-fade); }
+.guider__step:active { background: var(--surface); }
+
+.guider__arrow { font-size: 14px; opacity: .5; }
+.guider__name  { font-size: 14.5px; font-weight: 550; letter-spacing: -0.015em; }
+
+.guider__all {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+  padding: 9px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color .25s var(--ease), background .25s var(--ease);
+}
+.guider__all:hover { color: var(--text); background: var(--glass-edge-fade); }
+
+/* Keep the footer clear of the floating dock. */
+.has-dock .foot { padding-bottom: 96px; }
+
+/* ── True lensing (Chromium only) ─────────────────────────
+   backdrop-filter can blur, but it cannot refract — it averages pixels
+   rather than displacing them, which is the real gap between this and
+   Apple's material. An SVG displacement map does bend the backdrop, but
+   only Chromium applies SVG filters to a backdrop.
+
+   The gate is a class set in main.js after a positive runtime check,
+   not an @supports query: Safari reports url() as supported and would
+   then swallow the whole declaration, losing the blur entirely. Opting
+   in from JS means non-Chromium browsers keep exactly what they had. */
+.lensing .guider {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) url(#glass-lens);
+          backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) url(#glass-lens);
+}
+
+/* ── Currently ────────────────────────────────────────── */
+
+.now {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--pad) var(--bay);
+}
+.now__list { margin-top: 26px; }
+.now__list li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px; align-items: baseline;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.now__no {
+  font-size: 11px; color: var(--muted);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
+}
+.now__what {
+  font-size: clamp(19px, 2.3vw, 28px);
+  letter-spacing: -0.028em; font-weight: 500;
+}
+.now__note { font-size: 14px; color: var(--muted); }
+
+/* ── Footer ───────────────────────────────────────────── */
 
 .foot {
-  background: var(--paper-2);
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  padding: 34px var(--pad);
-  display: flex; flex-wrap: wrap; gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 30px var(--pad);
+  display: flex; flex-wrap: wrap; gap: 8px 24px;
   justify-content: space-between;
-  max-width: 100%;
-  font-size: 13px;
-  color: var(--ink-soft);
+  font-size: 12px; color: var(--muted);
 }
 
-/* ── Scroll reveal ───────────────────────────────────── */
+/* ── Reveals ──────────────────────────────────────────── */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
 }
 .reveal.is-in { opacity: 1; transform: none; }
 
-/* Staggers siblings inside a copy block so lines cascade in */
-.panel__copy .reveal:nth-child(2) { transition-delay: 0.07s; }
-.panel__copy .reveal:nth-child(3) { transition-delay: 0.14s; }
-.panel__copy .reveal:nth-child(4) { transition-delay: 0.21s; }
-.hero__inner .reveal:nth-child(2) { transition-delay: 0.08s; }
-.hero__inner .reveal:nth-child(3) { transition-delay: 0.16s; }
-.hero__inner .reveal:nth-child(4) { transition-delay: 0.24s; }
-.cards .reveal:nth-child(2)       { transition-delay: 0.10s; }
-.cards .reveal:nth-child(3)       { transition-delay: 0.20s; }
+.bay__copy .reveal:nth-child(2) { transition-delay: 0.08s; }
+.bay__copy .reveal:nth-child(3) { transition-delay: 0.16s; }
+.hero__copy .reveal:nth-child(2) { transition-delay: 0.10s; }
+.hero__copy .reveal:nth-child(3) { transition-delay: 0.20s; }
+.now__list .reveal:nth-child(2)  { transition-delay: 0.08s; }
+.now__list .reveal:nth-child(3)  { transition-delay: 0.16s; }
 
-/* ── Responsive ──────────────────────────────────────── */
+/* ── Responsive ───────────────────────────────────────── */
 
-@media (max-width: 900px) {
-  .panel__inner { grid-template-columns: 1fr; gap: 46px; }
-  .panel--flip .panel__copy { order: 0; }
+@media (max-width: 980px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lede { max-width: none; }
-  .cards { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
-  .window { transform: none; }
+  .plates__grid { columns: 2; }
+}
+
+/* Eight links don't fit a phone, so the nav becomes a swipeable strip
+   rather than collapsing behind a menu button — one less tap. */
+@media (max-width: 860px) {
+  .nav__links {
+    flex: 1; min-width: 0;
+    margin-left: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+            mask-image: linear-gradient(to right, #000 86%, transparent);
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links a { white-space: nowrap; }
+}
+
+@media (max-width: 700px) {
+  .nav__links span { display: none; }
+  .nav__links { gap: 16px; }
+  .nav__links a { font-size: 12px; }
+  .statement p { max-width: none; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .now__list li { grid-template-columns: 32px minmax(0, 1fr); }
+  .now__note { grid-column: 2; }
+  .guider { bottom: 14px; gap: 2px; padding: 6px; }
+  .guider__step { padding: 8px 11px; }
+  .guider__name { font-size: 13px; }
+  .guider__all { padding: 8px 10px; font-size: 10px; }
+}
+
+/* Narrowest phones: arrows alone, so the dock never outgrows the screen.
+   The links keep their aria-labels, so this costs nothing for screen readers. */
+@media (max-width: 400px) {
+  .guider__name { display: none; }
 }
 
 @media (max-width: 520px) {
-  .nav__links { gap: 15px; }
-  .nav__links a { font-size: 12px; }
-  .hero__hint { display: none; }
-  .eq { height: 200px; padding: 22px; }
+  .plates__grid { columns: 1; }
 }
 
-/* ── Motion & contrast preferences ───────────────────── */
+/* ── Motion preferences ───────────────────────────────── */
+
+/* Translucency is a real barrier for some people, so honour the request
+   literally — remove it rather than soften it. Opaque tokens, no blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .nav, .nav.is-solid, .guider {
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .nav { border-bottom-color: var(--line); box-shadow: none; }
+  .guider::after { opacity: .4; }
+  .toggle { background: transparent; border-color: var(--line); }
+}
+
+@media (prefers-contrast: more) {
+  .nav, .guider { border: 1px solid var(--text); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -451,5 +745,6 @@ a  { color: inherit; text-decoration: none; }
     transition-duration: 0.001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .eq__bar { height: 55%; }
+  .shot img { opacity: 1; transform: none; }
+  .shot__par { transform: none !important; }
 }
